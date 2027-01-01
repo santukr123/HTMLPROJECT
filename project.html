@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden Restaurant</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; margin: 0; line-height: 1.6; background: #fff8f0; color: #2b2b2b; }
+    header { height: 70vh; min-height: 280px; background: #7a1f1f url('https://commons.wikimedia.org/wiki/Special:FilePath/Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?width=1600') center / cover no-repeat; }
+    nav { background: #4a1212; text-align: center; padding: 10px; position: sticky; top: 0; }
+    nav a { color: white; text-decoration: none; margin: 0 12px; display: inline-block; }
+    nav a:hover { color: #ffc04d; }
+    section { max-width: 800px; margin: 20px auto; padding: 20px 16px; scroll-margin-top: 80px; }
+    h2 { color: #7a1f1f; text-align: center; font-family: Georgia, serif; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border-bottom: 1px solid #e5d5c5; padding: 10px; text-align: left; }
+    th { background: #7a1f1f; color: white; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .card { background: white; border-radius: 10px; text-align: center; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .card span { font-size: 60px; }
+    form { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, select { width: 100%; padding: 8px; margin: 4px 0 12px; box-sizing: border-box; }
+    button { background: #d35400; color: white; border: 0; padding: 10px 24px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #7a1f1f; }
+    input[type="radio"] { width: auto; }
+    #menu label { margin-right: 14px; cursor: pointer; }
+    #menu table { margin-top: 12px; }
+    #starter:checked ~ table tr:not(.starter):not(:first-child) { display: none; }
+    #main:checked ~ table tr:not(.main):not(:first-child) { display: none; }
+    #bread:checked ~ table tr:not(.bread):not(:first-child) { display: none; }
+    #dessert:checked ~ table tr:not(.dessert):not(:first-child) { display: none; }
+    #confirmed { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,0.6); z-index: 10; }
+    #confirmed:target { display: flex; align-items: center; justify-content: center; }
+    .popup { background: white; padding: 30px; border-radius: 10px; text-align: center; margin: 16px; }
+    .popup a { display: inline-block; background: #d35400; color: white; padding: 8px 24px; border-radius: 4px; text-decoration: none; }
+    footer { background: #4a1212; color: white; text-align: center; padding: 16px; }
+  </style>
+</head>
+<body>
+
+  <header role="img" aria-label="Restaurant dining room"></header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking">Book a Table</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Spice Garden is a family restaurant serving North and South Indian dishes. We use fresh ingredients and traditional spices.</p>
+  </section>
+
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <input type="radio" name="type" id="all" checked>
+    <label for="all">All</label>
+    <input type="radio" name="type" id="starter">
+    <label for="starter">Starter</label>
+    <input type="radio" name="type" id="main">
+    <label for="main">Main Course</label>
+    <input type="radio" name="type" id="bread">
+    <label for="bread">Bread</label>
+    <input type="radio" name="type" id="dessert">
+    <label for="dessert">Dessert</label>
+    <table>
+      <tr><th>Dish</th><th>Type</th><th>Price</th></tr>
+      <tr class="starter"><td>Paneer Tikka</td><td>Starter</td><td>&#8377;220</td></tr>
+      <tr class="main"><td>Masala Dosa</td><td>Main Course</td><td>&#8377;140</td></tr>
+      <tr class="main"><td>Veg Biryani</td><td>Main Course</td><td>&#8377;200</td></tr>
+      <tr class="bread"><td>Butter Naan</td><td>Bread</td><td>&#8377;50</td></tr>
+      <tr class="dessert"><td>Gulab Jamun</td><td>Dessert</td><td>&#8377;80</td></tr>
+    </table>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <div class="card"><img src="CURRY-RICE.jpg" alt="cury and rice" width="140px"><p>Curry and Rice</p></div>
+      <div class="card"><img src="salad.jpg" alt="Salad" width="140px" height="90px"><p>Fresh Salads</p></div>
+      <div class="card"><img src="desserts.jpg" alt="desserts" height="90px" width="140px"><p>Desserts</p></div>
+      <div class="card"><img src="tea.jpg" alt="Hot tea " height="90" width="140px"><p>Hot Tea</p></div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2>Book a Table</h2>
+    <!-- Demo form: it does not send the booking anywhere -->
+    <form action="#confirmed">
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" required>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="guests">Guests</label>
+      <select id="guests">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5 or more</option>
+      </select>
+
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
+
+  <footer>Spice Garden | Open daily 11 am to 11 pm | &copy; 2027<br><small>Header photo: Basile Morin, <a style="color:#ffc04d" href="https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg">Wikimedia Commons</a>, CC BY-SA 4.0 (cropped to fit)</small></footer>
+
+  <div id="confirmed">
+    <div class="popup">
+      <h2>&#9989; Booking Confirmed!</h2>
+      <p>Thank you for booking a table at Spice Garden.</p>
+      <p><small>College demo: no real booking is made.</small></p>
+      <a href="#booking">OK</a>
+    </div>
+  </div>
+
+</body>
+</html>
