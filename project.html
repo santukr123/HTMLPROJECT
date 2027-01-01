@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header role="img" aria-label="Restaurant dining room"></header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking">Book a Table</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Spice Garden is a family restaurant serving North and South Indian dishes. We use fresh ingredients and traditional spices.</p>
+  </section>
+
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <input type="radio" name="type" id="all" checked>
+    <label for="all">All</label>
+    <input type="radio" name="type" id="starter">
+    <label for="starter">Starter</label>
+    <input type="radio" name="type" id="main">
+    <label for="main">Main Course</label>
+    <input type="radio" name="type" id="bread">
+    <label for="bread">Bread</label>
+    <input type="radio" name="type" id="dessert">
+    <label for="dessert">Dessert</label>
+    <table>
+      <tr><th>Dish</th><th>Type</th><th>Price</th></tr>
+      <tr class="starter"><td>Paneer Tikka</td><td>Starter</td><td>&#8377;220</td></tr>
+      <tr class="main"><td>Masala Dosa</td><td>Main Course</td><td>&#8377;140</td></tr>
+      <tr class="main"><td>Veg Biryani</td><td>Main Course</td><td>&#8377;200</td></tr>
+      <tr class="bread"><td>Butter Naan</td><td>Bread</td><td>&#8377;50</td></tr>
+      <tr class="dessert"><td>Gulab Jamun</td><td>Dessert</td><td>&#8377;80</td></tr>
+    </table>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <div class="card"><img src="CURRY-RICE.jpg" alt="cury and rice" width="140px"><p>Curry and Rice</p></div>
+      <div class="card"><img src="salad.jpg" alt="Salad" width="140px" height="90px"><p>Fresh Salads</p></div>
+      <div class="card"><img src="desserts.jpg" alt="desserts" height="90px" width="140px"><p>Desserts</p></div>
+      <div class="card"><img src="tea.jpg" alt="Hot tea " height="90" width="140px"><p>Hot Tea</p></div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2>Book a Table</h2>
+    <!-- Demo form: it does not send the booking anywhere -->
+    <form action="#confirmed">
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" required>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="guests">Guests</label>
+      <select id="guests">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5 or more</option>
+      </select>
+
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
+
+  <footer>Spice Garden | Open daily 11 am to 11 pm | &copy; 2027<br><small>Header photo: Basile Morin, <a style="color:#ffc04d" href="https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg">Wikimedia Commons</a>, CC BY-SA 4.0 (cropped to fit)</small></footer>
+
+  <div id="confirmed">
+    <div class="popup">
+      <h2>&#9989; Booking Confirmed!</h2>
+      <p>Thank you for booking a table at Spice Garden.</p>
+      <p><small>College demo: no real booking is made.</small></p>
+      <a href="#booking">OK</a>
+    </div>
+  </div>
+
+</body>
+</html>

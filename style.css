@@ -1,0 +1,31 @@
+   html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; margin: 0; line-height: 1.6; background: #fff8f0; color: #2b2b2b; }
+    header { height: 70vh; min-height: 280px; background: #7a1f1f url('https://commons.wikimedia.org/wiki/Special:FilePath/Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?width=1600') center / cover no-repeat; }
+    nav { background: #4a1212; text-align: center; padding: 10px; position: sticky; top: 0; }
+    nav a { color: white; text-decoration: none; margin: 0 12px; display: inline-block; }
+    nav a:hover { color: #ffc04d; }
+    section { max-width: 800px; margin: 20px auto; padding: 20px 16px; scroll-margin-top: 80px; }
+    h2 { color: #7a1f1f; text-align: center; font-family: Georgia, serif; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border-bottom: 1px solid #e5d5c5; padding: 10px; text-align: left; }
+    th { background: #7a1f1f; color: white; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .card { background: white; border-radius: 10px; text-align: center; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .card span { font-size: 60px; }
+    form { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, select { width: 100%; padding: 8px; margin: 4px 0 12px; box-sizing: border-box; }
+    button { background: #d35400; color: white; border: 0; padding: 10px 24px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #7a1f1f; }
+    input[type="radio"] { width: auto; }
+    #menu label { margin-right: 14px; cursor: pointer; }
+    #menu table { margin-top: 12px; }
+    #starter:checked ~ table tr:not(.starter):not(:first-child) { display: none; }
+    #main:checked ~ table tr:not(.main):not(:first-child) { display: none; }
+    #bread:checked ~ table tr:not(.bread):not(:first-child) { display: none; }
+    #dessert:checked ~ table tr:not(.dessert):not(:first-child) { display: none; }
+    #confirmed { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,0.6); z-index: 10; }
+    #confirmed:target { display: flex; align-items: center; justify-content: center; }
+    .popup { background: white; padding: 30px; border-radius: 10px; text-align: center; margin: 16px; }
+    .popup a { display: inline-block; background: #d35400; color: white; padding: 8px 24px; border-radius: 4px; text-decoration: none; }
+    footer { background: #4a1212; color: white; text-align: center; padding: 16px; }
+ 
